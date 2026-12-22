@@ -143,10 +143,14 @@ class Tmdb {
       if (year != null) 'year': year,
     };
     final f = _fichierCache(chemin, params);
-    var perime = false;
+    Map<String, dynamic>? ancien;
     if (await f.exists()) {
-      perime = DateTime.now().difference(await f.lastModified()) > ageMaxCache;
-      if (!perime) return jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+      try {
+        ancien = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+        if (DateTime.now().difference(await f.lastModified()) <= ageMaxCache) return ancien;
+      } on FormatException {
+        // réponse gardée abîmée (coupure pendant l'écriture) : on la redemande
+      }
     }
     final adresse = Uri.parse('$api$chemin').replace(queryParameters: {for (final e in params.entries) e.key: '${e.value}', 'api_key': cle});
     Map<String, dynamic> data;
@@ -154,7 +158,7 @@ class Tmdb {
       requetes++;
       data = await _recuperer(adresse);
     } on TmdbInjoignable {
-      if (perime) return jsonDecode(await f.readAsString()) as Map<String, dynamic>; // hors ligne : on garde l'ancien
+      if (ancien != null) return ancien; // hors ligne : on garde l'ancien
       rethrow;
     }
     await cache.create(recursive: true);

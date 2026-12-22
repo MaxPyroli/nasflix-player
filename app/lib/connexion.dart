@@ -87,7 +87,8 @@ class SurveillanceNas {
 
   /// Ce que le lecteur doit ouvrir.
   static Media media(Config config, Film film) {
-    final distant = config.adresseDistante.isNotEmpty && (accesActuel.value == Acces.distant || config.racineFilms.isEmpty);
+    // Jamais de mot de passe en clair : https seulement, même si config.json a été modifié à la main.
+    final distant = config.adresseDistante.startsWith('https://') && (accesActuel.value == Acces.distant || config.racineFilms.isEmpty);
     if (!distant) return Media(config.cheminFilm(film));
     return Media(adresseFilm(config.adresseDistante, film.chemin).toString(), httpHeaders: Coffre.lire()?.enTetes);
   }

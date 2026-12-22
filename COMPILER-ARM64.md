@@ -26,3 +26,6 @@ flutter build windows --release
 ```
 
 Retirer aussi Java du `PATH` pendant la compilation.
+
+## Paquets du Microsoft Store
+`store/fabriquer_msix.ps1` compile les versions x64 et ARM64 puis les emballe. Il attend la `jvm.lib` factice dans `arm64_libs/fakejava/lib`.

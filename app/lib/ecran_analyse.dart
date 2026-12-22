@@ -135,6 +135,16 @@ class _EtatAnalyse extends State<EcranAnalyse> {
               if (mounted && n % 25 == 0) setState(() => _trouves = n);
             });
       if (_annule) throw AnalyseAnnulee();
+      if (source.fichiers.isEmpty) {
+        // On n'écrase pas la bibliothèque existante par une liste vide (NAS coupé, mauvais dossier).
+        if (mounted) {
+          setState(() {
+            _messageErreur = 'Aucun film trouvé. Vérifie que le dossier est bien celui de tes films et que le NAS est allumé. Ta bibliothèque n\'a pas été modifiée.';
+            _phase = _Phase.erreur;
+          });
+        }
+        return;
+      }
       final sortie = Directory(c.dossierCatalogue);
       final tmdb = avecCle ? Tmdb(cle, Directory('${sortie.path}${Platform.pathSeparator}cache_tmdb')) : null;
       final analyseur = Analyseur(sortie, tmdb: tmdb, corrections: _corrections());

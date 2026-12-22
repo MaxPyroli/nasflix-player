@@ -193,8 +193,10 @@ class Analyseur {
     dernierCatalogue = {'genere_le': _iso(DateTime.now()), 'films': films, 'series': series};
     if (ecrire) {
       await sortie.create(recursive: true);
-      await File('${sortie.path}${sep}catalogue.json').writeAsString(
-          const JsonEncoder.withIndent(' ').convert({'genere_le': _iso(DateTime.now()), 'films': films, 'series': series}));
+      // Écrit à côté puis renommé : une coupure en plein milieu n'abîme pas la bibliothèque.
+      final provisoire = File('${sortie.path}${sep}catalogue.json.tmp');
+      await provisoire.writeAsString(const JsonEncoder.withIndent(' ').convert(dernierCatalogue), flush: true);
+      await provisoire.rename('${sortie.path}${sep}catalogue.json');
       await File('${sortie.path}${sep}non_trouves.txt').writeAsString('${nonTrouves.join('\n')}\n');
     }
     return ResultatAnalyse(films.length, series.length, episodes, nonTrouves, doublons, source.iso, seriesIgnorees);

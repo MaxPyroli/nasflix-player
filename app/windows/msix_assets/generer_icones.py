@@ -110,6 +110,16 @@ def icone(taille):
     return maitre(niveau).resize((taille, taille), Image.LANCZOS)
 
 
+def affiche(largeur, hauteur, hauteur_icone, corps):
+    """Affiche du Store : le billet, et le nom en dessous."""
+    im = Image.new("RGBA", (largeur, hauteur), FOND + (255,))
+    haut = (hauteur - hauteur_icone - corps) // 2
+    im.alpha_composite(icone(hauteur_icone), ((largeur - hauteur_icone) // 2, haut))
+    police = ImageFont.truetype(str(POLICE), corps)
+    ImageDraw.Draw(im).text((largeur / 2, haut + hauteur_icone + corps * 0.35), "NASFlix Player", font=police, fill=(244, 244, 245, 255), anchor="mm")
+    return im
+
+
 def sur_fond(largeur, hauteur, hauteur_icone, mot=False):
     im = Image.new("RGBA", (largeur, hauteur), FOND + (255,))
     ic = icone(hauteur_icone)
@@ -142,8 +152,8 @@ def main():
     sur_fond(620, 300, 190, mot=True).save(ICI / "Wide310x150Logo.scale-200.png")
     sur_fond(620, 300, 180).save(ICI / "SplashScreen.png")
     sur_fond(1240, 600, 360).save(ICI / "SplashScreen.scale-200.png")
-    sur_fond(720, 1080, 520).save(ICI / "Affiche_720x1080.png")
-    sur_fond(1080, 1080, 700).save(ICI / "Affiche_1080x1080.png")
+    affiche(720, 1080, 520, 74).save(ICI / "Affiche_720x1080.png")
+    affiche(1080, 1080, 640, 100).save(ICI / "Affiche_1080x1080.png")
     apercu = Image.new("RGBA", (700, 300), (70, 70, 76, 255))
     x = 20
     for t in (256, 128, 64, 32, 16):

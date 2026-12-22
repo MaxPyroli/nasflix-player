@@ -44,6 +44,8 @@ class _EtatLecteur extends State<EcranLecteur> {
   int? _compte; // secondes avant le lancement de l'épisode suivant (null = pas de compte à rebours)
   static const _delaiSuivant = 10;
   double _volumeAvant = 100; // pour revenir après « muet »
+  // Faux pendant qu'un fichier s'ouvre : la position affichée par le lecteur n'est pas encore la sienne.
+  bool _pret = false;
 
   @override
   void initState() {
@@ -58,6 +60,7 @@ class _EtatLecteur extends State<EcranLecteur> {
   }
 
   Future<void> _ouvrir(Duration? depart) async {
+    _pret = false;
     // mpv ne vérifie pas les certificats par défaut : on l'exige (le mot de passe voyage en https).
     final natif = _player.platform;
     if (natif is NativePlayer) {
@@ -72,9 +75,12 @@ class _EtatLecteur extends State<EcranLecteur> {
     final p = depart;
     if (p != null) {
       // On attend que la durée soit connue avant de se placer.
-      await _player.stream.duration.firstWhere((d) => d > Duration.zero);
+      await _player.stream.duration.firstWhere((d) => d > Duration.zero, orElse: () => Duration.zero);
+      if (!mounted) return;
       await _player.seek(p);
     }
+    if (!mounted) return;
+    _pret = true;
     await _player.play();
   }
 
@@ -89,6 +95,8 @@ class _EtatLecteur extends State<EcranLecteur> {
   }
 
   void _enregistrer() {
+    // Sinon, quitter pendant le chargement effaçait la reprise, ou marquait l'épisode suivant comme vu.
+    if (!_pret) return;
     final s = _player.state;
     if (s.duration > Duration.zero) widget.reprise.enregistrer(_film, s.position, s.duration);
   }
