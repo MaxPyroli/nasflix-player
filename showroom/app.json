@@ -1,0 +1,47 @@
+{
+  "slug": "nasflix-player",
+  "name": "NASFlix Player",
+  "tag": "Windows",
+  "tagline": "Tes films, présentés comme au cinéma, depuis ton PC, un disque ou un NAS.",
+  "pitch": "NASFlix Player transforme le dossier de films que tu possèdes en une belle bibliothèque : affiches, résumés, séries et sagas. Il ne fournit aucun film.",
+  "accent": "#ff2d3d",
+  "format": "window",
+  "chips": [
+    "Windows x64 et ARM64",
+    "NAS et dossiers",
+    "Séries",
+    "Libre (GPL v3)"
+  ],
+  "hero_hint": "Ta collection, comme au cinéma",
+  "features": [
+    {
+      "title": "Ta bibliothèque",
+      "text": "Affiches, résumés et sagas pour les films que tu possèdes.",
+      "hint": "Accueil"
+    },
+    {
+      "title": "Une fiche claire",
+      "text": "Un clic déplie les détails et le bouton de lecture.",
+      "hint": "Fiche"
+    },
+    {
+      "title": "Trouver vite",
+      "text": "Recherche, tri et regroupements par genre, décennie ou saga.",
+      "hint": "Recherche"
+    }
+  ],
+  "links": [
+    {
+      "kind": "project",
+      "label": "Code source",
+      "url": "https://github.com/MaxPyroli/nasflix-player"
+    }
+  ],
+  "legal": [],
+  "shots": [
+    "01-dark.png",
+    "02-dark.png",
+    "03-dark.png"
+  ],
+  "privacy_page": "confidentialite.html"
+}

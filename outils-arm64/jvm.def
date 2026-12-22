@@ -1,0 +1,5 @@
+LIBRARY jvm.dll
+EXPORTS
+JNI_CreateJavaVM
+JNI_GetCreatedJavaVMs
+JNI_GetDefaultJavaVMInitArgs
